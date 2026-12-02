@@ -4,7 +4,7 @@ On-demand agents for software development. The coding and code review agents are
 
 ## Code review
 
-Use [the review prompt](code-review/REVIEW.md) in Codex, Claude Code, Antigravity, or another assistant that accepts Markdown instructions. The same prompt works across projects and languages.
+Use [the review prompt](code-review-agent/REVIEW.md) in Codex, Claude Code, Antigravity, or another assistant that accepts Markdown instructions. The same prompt works across projects and languages.
 
 1. Open the target project in your assistant and attach or paste the review prompt. You can also tell the assistant to read it from an accessible copy of this repository.
 2. Specify what to review and include the issue or acceptance criteria when available.
@@ -18,9 +18,9 @@ The agent provides review comments and suggested fixes. Its report covers backwa
 
 ## Coding
 
-The [coding skill](agents/coding/SKILL.md) implements one ticket using the language, supported versions, and toolchain of the affected component. It also supports changes spanning multiple languages.
+The [coding skill](coding-agent/SKILL.md) implements one ticket using the language, supported versions, and toolchain of the affected component. It also supports changes spanning multiple languages.
 
-Copy the `agents/coding` folder from this repository into the target project so the skill file ends up at the path below. Codex and Antigravity can share one project copy.
+Copy `coding-agent/SKILL.md` into the target project at the path below. Keep `coding` as the installed skill folder name. Codex and Antigravity can share one project copy.
 
 | Assistant | Path in the target project | On-demand invocation |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Copy the `agents/coding` folder from this repository into the target project so 
 
 [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Antigravity skills](https://antigravity.google/docs/skills)
 
-For another assistant, attach or paste the full [skill file](agents/coding/SKILL.md) as instructions. Give the assistant access to the target checkout and provide the ticket URL or its text. Specify the target branch and authorize publishing when you want a PR or MR opened or updated.
+For another assistant, attach or paste the full [skill file](coding-agent/SKILL.md) as instructions. Give the assistant access to the target checkout and provide the ticket URL or its text. Specify the target branch and authorize publishing when you want a PR or MR opened or updated.
 
 For independent review, give the review prompt the ticket and the resulting PR or exact commit range.
 
