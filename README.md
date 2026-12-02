@@ -37,3 +37,9 @@ For independent review, give the review prompt the ticket and the resulting PR o
 To address review feedback, provide the ticket and the PR or MR, or paste the review comments. For example:
 
 > Use the coding skill to address the review comments on PR #42 against issue #123. Explain your decision for each comment and rerun the affected checks.
+
+## Work a pull request with both agents
+
+Run the reviewer and coding skill in separate sessions or agent contexts. Give the reviewer the ticket and PR or MR and authorize posting if you want a separate comment for each finding. Inline comments are preferred where the host supports diff anchors. Give the coding agent the same ticket and the original thread links, and authorize publishing fixes and replies when desired. Each finding gets its own response with the decision, evidence, and validation. Give the reviewer the revised head for an independent re-review.
+
+Comment authorship follows the authenticated account used by each session. Separate GitHub or GitLab identities require separate authorized accounts.
