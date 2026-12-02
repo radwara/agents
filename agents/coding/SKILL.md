@@ -19,6 +19,20 @@ Use the language, framework, and supported versions indicated by the ticket and 
 
 When adding a component with no established stack, follow the ticket or the user's explicit choice. If they leave the choice open, use a language that fits the existing project and constraints, and state the assumption. For an unfamiliar language or version-sensitive behavior, consult authoritative language or framework documentation when available. Report unavailable tools and the checks that could not be run.
 
+## Apply engineering standards
+
+Start with checked-in standards, formatter and linter settings, and supported runtime versions. Use the references below for applicable best practices and for gaps in project guidance. Preserve local conventions where they differ. Resolve material correctness, compatibility, or security conflicts explicitly. Apply the standards to the changed code and keep repository-wide cleanup outside the ticket.
+
+| Language or runtime | Reference | Apply where relevant |
+| --- | --- | --- |
+| Go | [Uber Go Style Guide](https://github.com/uber-go/guide/blob/master/style.md) | Format with `gofmt`. Preserve error chains when callers inspect them, release resources, propagate context, and give each goroutine a clear shutdown path. |
+| Java | [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) | Follow the project's JDK and formatting rules. Use try-with-resources for owned resources and preserve nullability and exception contracts. |
+| Python | [PEP 8](https://peps.python.org/pep-0008/) | Use the project's configured formatter and linter. Prefer context managers for resource ownership, avoid mutable defaults, and handle specific exceptions. |
+| TypeScript | [TypeScript Handbook on narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) and [TSConfig reference](https://www.typescriptlang.org/tsconfig/) | Honor the project's compiler settings. Narrow `unknown` at boundaries and avoid adding unneeded `any`, unchecked assertions, or type suppressions. |
+| Node.js | [Node.js event-loop guidance](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) and [package documentation](https://nodejs.org/api/packages.html) | Respect the supported Node version, module format, and package manager. Avoid blocking request paths, handle rejected promises, and clean up timers and I/O. |
+
+For TypeScript running on Node.js, apply both rows. For other languages and frameworks, use their authoritative guidance for the versions the project supports. Across stacks, validate external inputs, make errors and resource ownership explicit, preserve public contracts, and test observable behavior. Use the repository's automated checks to verify the changed code where available.
+
 ## Implement within guardrails
 
 - Keep each change traceable to the ticket. Avoid unrelated cleanup, broad refactoring, formatting churn, new dependencies, and public contract changes unless the ticket requires them. Flag an unavoidable scope expansion before implementing it.
