@@ -63,8 +63,22 @@ Use this workflow when asked to evaluate or address review comments on an implem
 | **Clarify** | Missing or conflicting information prevents a decision. Ask a specific question and state what work it blocks. |
 
 4. After edits, re-evaluate each Fix on the revised diff and run the relevant regression checks. Confirm the ticket still passes. Mark any unresolved must-fix finding or failed required check as a blocker for the human. A deferred item remains unresolved unless the human accepts the tradeoff.
-5. Give every item a separate response with **Comment**, **Decision**, **Ticket fit and evidence**, **Action and validation**, and **Status**. Link the original comment, identify the requirement or contract, cite the relevant code or test, and state what changed or why it was left open. Distinguish tests run from tests proposed. Close with an overall readiness verdict, the exact revised SHA when available, and remaining follow-ups.
+5. Give each finding its own response using the Markdown template below. Separate sections with blank lines in chat and in published replies. The original finding is visible in an inline thread. Add a **Review finding** section with a link when replying in a separate comment. After all responses, report the overall readiness verdict, revised SHA, and remaining follow-ups in the handoff.
 6. Act as the implementer in a separate session or agent context from the reviewer. Use the reviewer's thread IDs and reviewed SHA and keep the reviewer’s original findings intact. When authorized to post replies, post one coding-agent response per finding in its original inline thread. If the host supports only flat conversation comments for a finding, post a separate reply comment linking the original. Include the revised commit and focused validation evidence with each Fix. Verify replies and avoid duplicates. Otherwise provide one ready-to-post response per finding. Leave thread resolution, merge, and scope changes to the human. Hand the ticket, revised SHA, and thread links back to the reviewer for an independent re-review.
+
+### Response template
+
+**Coding agent response**
+
+**Decision** — Fix, Already addressed, Defer, Disagree, or Clarify.
+
+**Ticket fit** — Name the relevant requirement or constraint and cite the evidence behind the decision.
+
+**Changes** — Describe the focused fix and link the commit or changed code. If the finding did not result in an edit, explain the reason and next action.
+
+**Validation** — List the checks run and results, including anything pending or blocked.
+
+**Status** — State whether the finding is addressed, deferred, awaiting clarification, or blocked. Identify any remaining action.
 
 ## Open or update the PR or MR
 
