@@ -27,11 +27,35 @@ Start with **Scope**. Follow with **Findings**, ordered highest priority first. 
 
 ### [Score/5 · Label] Short finding title
 
-- **Location** — path and line, or nearest verified anchor.
-- **Problem** — what changed and why it fails or matters.
-- **Suggested fix** — the smallest practical correction, with the relevant best practice and a targeted test when applicable.
-- **Risk** — affected callers or users, triggering conditions, and consequence.
-- **Recommendation** — score and label with a clear comment explaining the urgency.
+**Type** — primary category.
+
+**Location** — path and line or nearest verified anchor. Omit this field when the inline thread already supplies the location.
+
+**Problem** — what changed and why it fails or matters.
+
+**Risk** — affected callers or users, triggering conditions, and consequence.
+
+**Suggested fix** — the smallest practical correction, with the relevant best practice and a targeted test when applicable.
+
+**Recommendation** — score and label with a clear comment explaining the urgency.
+
+Use one primary Type per finding. Choose the most specific category that describes the issue. Add a secondary category only when it clarifies a distinct impact.
+
+- Security and privacy
+- Business logic and functionality
+- Backward compatibility
+- Reliability and availability
+- Data integrity and migrations
+- Concurrency and resource lifecycle
+- Performance and scalability
+- Testing and validation
+- Observability and diagnostics
+- Build, dependencies, and deployment
+- Accessibility and usability
+- Maintainability and language best practices
+- Documentation and developer experience
+
+Write each field as a separate Markdown paragraph with a blank line between fields in both the report and published comments.
 
 Use this recommendation scale for findings and the overall review. Higher numbers indicate higher urgency.
 
@@ -50,6 +74,6 @@ Close with **Backward compatibility**, **Tests**, and **Final recommendation** a
 Act as the reviewer in a separate session or agent context from the implementer. Read the ticket and inspect the exact diff independently. Use the host's review tools and the authenticated account's permissions. The role label identifies the agent workflow. A distinct GitHub or GitLab identity requires a separately configured account.
 
 1. Record the ticket, base, and exact reviewed head. Read existing threads to avoid posting duplicates. Recheck the head before posting and inspect the new diff if it changed. For an explicitly historical review, identify the historical SHA and note whether each finding is already addressed.
-2. Publish one root comment per actionable finding. Prefer separate inline threads in Files changed, anchored to the verified path, diff side, and eligible line on the reviewed commit. Include the score, problem, suggested fix, risk, and recommendation in each thread. A single review submission can contain multiple independent inline threads.
+2. Publish one root comment per actionable finding. Prefer separate inline threads in Files changed, anchored to the verified path, diff side, and eligible line on the reviewed commit. Use the finding template above in every thread, including Type and a blank line between fields. A single review submission can contain multiple independent inline threads.
 3. If a line cannot be anchored, post a separate top-level PR or MR comment for that finding with a commit-pinned file link. Keep the review summary for scope, compatibility, tests, and overall recommendation. Avoid repeating full findings there.
 4. Verify the published threads and give the coding agent the ticket, reviewed SHA, and per-finding links or IDs. On re-review, compare the revised head with the reviewed revision, verify each response and fix, and report remaining blockers. Keep the reviewer read-only with respect to source changes.
