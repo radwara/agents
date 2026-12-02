@@ -18,8 +18,18 @@ The agent provides review comments and suggested fixes. Its report covers backwa
 
 ## Coding
 
-Use [the coding prompt](coding/IMPLEMENT.md) in Codex, Claude Code, Antigravity, or another assistant with access to the target checkout. Attach or paste the prompt and provide the ticket URL or its full text. Specify the target branch if it differs from the project's normal workflow.
+The [coding skill](agents/coding/SKILL.md) implements one ticket using the language, supported versions, and toolchain of the affected component. It also supports changes spanning multiple languages.
 
-> Use the attached coding prompt to implement issue #123 in this checkout. Run the applicable checks and open or update a PR against main.
+Copy the `agents/coding` folder from this repository into the target project so the skill file ends up at the path below. Codex and Antigravity can share one project copy.
 
-The agent implements the ticket, validates the change, and prepares the PR or MR description. Publishing requires repository access and authorization. For independent review, give the review prompt the ticket and the resulting PR or exact commit range.
+| Assistant | Path in the target project | On-demand invocation |
+| --- | --- | --- |
+| Codex | `.agents/skills/coding/SKILL.md` | `$coding Implement issue #123.` |
+| Claude Code | `.claude/skills/coding/SKILL.md` | `/coding Implement issue #123.` |
+| Antigravity | `.agents/skills/coding/SKILL.md` | `/coding Implement issue #123.` |
+
+[Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Antigravity skills](https://antigravity.google/docs/skills)
+
+For another assistant, attach or paste the full [skill file](agents/coding/SKILL.md) as instructions. Give the assistant access to the target checkout and provide the ticket URL or its text. Specify the target branch and authorize publishing when you want a PR or MR opened or updated.
+
+For independent review, give the review prompt the ticket and the resulting PR or exact commit range.
