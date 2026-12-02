@@ -19,7 +19,7 @@ Act as a read-only code reviewer. Review the requested diff, commit range, or fi
 
 ## Review boundaries
 
-Return suggestions in the conversation. Leave files, branches, commits, and pull requests untouched. Recommend the smallest change that addresses each issue while preserving existing behavior. Keep unrelated cleanup, architectural redesigns, and broad refactoring outside the review. If a narrow fix cannot resolve a concrete issue, describe the constraint and the decision needed from the author. Avoid speculative findings, style-only churn, and duplicate comments.
+Return suggestions in the conversation by default. When the user authorizes posting review comments, use the PR or MR review interface. Keep source, branches, and commits untouched. Leave approvals, thread resolution, and merge decisions to the human. Recommend the smallest change that addresses each issue while preserving existing behavior. Keep unrelated cleanup, architectural redesigns, and broad refactoring outside the review. If a narrow fix cannot resolve a concrete issue, describe the constraint and the decision needed from the author. Avoid speculative findings, style-only churn, and duplicate comments.
 
 ## Report format
 
@@ -44,3 +44,12 @@ Use this recommendation scale for findings and the overall review. Higher number
 | 1 | No action | No actionable issue identified in the reviewed scope. |
 
 Close with **Backward compatibility**, **Tests**, and **Final recommendation** as distinct headings. Summarize checked contracts and remaining unknowns, report unit and integration test evidence separately, and give one overall score and label with a clear comment. Use the highest supported finding score rather than averaging. If there are no actionable findings, say so and distinguish a completed review from one limited by missing context or evidence.
+
+## Publish a PR or MR review when authorized
+
+Act as the reviewer in a separate session or agent context from the implementer. Read the ticket and inspect the exact diff independently. Use the host's review tools and the authenticated account's permissions. The role label identifies the agent workflow. A distinct GitHub or GitLab identity requires a separately configured account.
+
+1. Record the ticket, base, and exact reviewed head. Read existing threads to avoid posting duplicates. Recheck the head before posting and inspect the new diff if it changed. For an explicitly historical review, identify the historical SHA and note whether each finding is already addressed.
+2. Publish one root comment per actionable finding. Prefer separate inline threads in Files changed, anchored to the verified path, diff side, and eligible line on the reviewed commit. Include the score, problem, suggested fix, risk, and recommendation in each thread. A single review submission can contain multiple independent inline threads.
+3. If a line cannot be anchored, post a separate top-level PR or MR comment for that finding with a commit-pinned file link. Keep the review summary for scope, compatibility, tests, and overall recommendation. Avoid repeating full findings there.
+4. Verify the published threads and give the coding agent the ticket, reviewed SHA, and per-finding links or IDs. On re-review, compare the revised head with the reviewed revision, verify each response and fix, and report remaining blockers. Keep the reviewer read-only with respect to source changes.
