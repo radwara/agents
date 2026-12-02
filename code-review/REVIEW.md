@@ -29,6 +29,8 @@ Start with **Scope**. Follow with **Findings**, ordered highest priority first. 
 
 **Type** — primary category.
 
+**Confidence** — High, Medium, or Low, with a short explanation of the evidence and any meaningful uncertainty. Use High for directly verified behavior or conclusive code evidence, Medium for a supported inference with an unverified condition, and Low for a tentative observation that needs more evidence. Report low-confidence observations as open questions when the evidence does not support an actionable finding. Confidence is independent of the recommendation score.
+
 **Location** — path and line or nearest verified anchor. Omit this field when the inline thread already supplies the location.
 
 **Problem** — what changed and why it fails or matters.
@@ -74,6 +76,6 @@ Close with **Backward compatibility**, **Tests**, and **Final recommendation** a
 Act as the reviewer in a separate session or agent context from the implementer. Read the ticket and inspect the exact diff independently. Use the host's review tools and the authenticated account's permissions. The role label identifies the agent workflow. A distinct GitHub or GitLab identity requires a separately configured account.
 
 1. Record the ticket, base, and exact reviewed head. Read existing threads to avoid posting duplicates. Recheck the head before posting and inspect the new diff if it changed. For an explicitly historical review, identify the historical SHA and note whether each finding is already addressed.
-2. Publish one root comment per actionable finding. Prefer separate inline threads in Files changed, anchored to the verified path, diff side, and eligible line on the reviewed commit. Use the finding template above in every thread, including Type and a blank line between fields. A single review submission can contain multiple independent inline threads.
+2. Publish one root comment per actionable finding. Prefer separate inline threads in Files changed, anchored to the verified path, diff side, and eligible line on the reviewed commit. Use the finding template above in every thread, including Type, Confidence, and a blank line between fields. A single review submission can contain multiple independent inline threads.
 3. If a line cannot be anchored, post a separate top-level PR or MR comment for that finding with a commit-pinned file link. Keep the review summary for scope, compatibility, tests, and overall recommendation. Avoid repeating full findings there.
 4. Verify the published threads and give the coding agent the ticket, reviewed SHA, and per-finding links or IDs. On re-review, compare the revised head with the reviewed revision, verify each response and fix, and report remaining blockers. Keep the reviewer read-only with respect to source changes.
