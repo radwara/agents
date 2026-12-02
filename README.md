@@ -33,3 +33,7 @@ Copy the `agents/coding` folder from this repository into the target project so 
 For another assistant, attach or paste the full [skill file](agents/coding/SKILL.md) as instructions. Give the assistant access to the target checkout and provide the ticket URL or its text. Specify the target branch and authorize publishing when you want a PR or MR opened or updated.
 
 For independent review, give the review prompt the ticket and the resulting PR or exact commit range.
+
+To address review feedback, provide the ticket and the PR or MR, or paste the review comments. For example:
+
+> Use the coding skill to address the review comments on PR #42 against issue #123. Explain your decision for each comment and rerun the affected checks.
